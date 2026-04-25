@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cruz e Galhetas – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Cruz e Galhetas</h1>
+  <p class="obra-meta">Desconhecido (origem goesa) · Séc. XVIII · Ouro, diamantes, rubis e esmalte</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>À primeira vista, estes objetos parecem familiares: uma cruz e dois pequenos recipientes, as galhetas, usados nas cerimónias religiosas.</p><p>Mas, se olharem mais de perto, vão perceber que estas peças são tudo menos comuns.</p><p>Viajámos da Europa para a Índia Mogol do século XVIII, onde a arte sacra cristã ganhou uma nova vida através do luxo oriental.</p><p>A cruz não é feita de um metal simples, mas sim de ouro, inteiramente decorada com diamantes e rubis.</p><p>Reparem como as pedras não estão apenas incrustadas; elas formam padrões que lembram flores e estrelas, típicos da estética indiana.</p><p>No centro da cruz, a disposição dos rubis cria um ponto de luz intenso que atrai o olhar imediatamente.</p><p>Olhem agora para as galhetas, os recipientes onde se guardava o vinho e a água.</p><p>O que as torna extraordinárias é a técnica do esmalte polícromo.</p><p>Vejam os tons vibrantes de verde, azul e vermelho que decoram a superfície do ouro.</p><p>Os motivos são naturais e delicados: folhas, flores e pequenas ramagens que parecem quase vivas.</p><p>Estas peças são classificadas como Tesouro Nacional precisamente por esta mistura: o formato é europeu e católico, mas a alma e a técnica são indianas.</p><p>É a prova de que a arte não tem fronteiras.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `À primeira vista, estes objetos parecem familiares: uma cruz e dois pequenos recipientes, as galhetas, usados nas cerimónias religiosas. Mas, se olharem mais de perto, vão perceber que estas peças são tudo menos comuns. Viajámos da Europa para a Índia Mogol do século XVIII, onde a arte sacra cristã ganhou uma nova vida através do luxo oriental. A cruz não é feita de um metal simples, mas sim de ouro, inteiramente decorada com diamantes e rubis. Reparem como as pedras não estão apenas incrustadas; elas formam padrões que lembram flores e estrelas, típicos da estética indiana. No centro da cruz, a disposição dos rubis cria um ponto de luz intenso que atrai o olhar imediatamente. Olhem agora para as galhetas, os recipientes onde se guardava o vinho e a água. O que as torna extraordinárias é a técnica do esmalte polícromo. Vejam os tons vibrantes de verde, azul e vermelho que decoram a superfície do ouro. Os motivos são naturais e delicados: folhas, flores e pequenas ramagens que parecem quase vivas. Estas peças são classificadas como Tesouro Nacional precisamente por esta mistura: o formato é europeu e católico, mas a alma e a técnica são indianas. É a prova de que a arte não tem fronteiras.`,
+    'en-GB': `At first glance, these objects may seem familiar: a cross and two small vessels, the cruets, used in religious ceremonies. But if you look more closely, you will realise that these pieces are anything but ordinary. We have travelled from Europe to eighteenth-century Mughal India, where Christian sacred art was given a new life through the luxury of the Orient. The cross is not made of simple metal, but of gold, entirely decorated with diamonds and rubies. Notice how the stones are not merely set into the surface; they form patterns reminiscent of flowers and stars, typical of Indian aesthetics. At the centre of the cross, the arrangement of the rubies creates an intense point of light that immediately draws the eye. Now look at the cruets, the small vessels used to hold wine and water. What makes them extraordinary is the technique of polychrome enamel. See the vibrant tones of green, blue, and red that decorate the gold surface. The motifs are natural and delicate: leaves, flowers, and small branches that appear almost alive. These pieces are classified as National Treasures precisely because of this fusion: the form is European and Catholic, but the soul and technique are Indian. It is proof that art has no borders.`,
+    'es-ES': `A primera vista, estos objetos pueden parecer familiares: una cruz y dos pequeños recipientes, las vinajeras, utilizados en las ceremonias religiosas. Pero si miran más de cerca, se darán cuenta de que estas piezas son todo menos ordinarias. Hemos viajado desde Europa hasta la India Mogol del siglo XVIII, donde el arte sacro cristiano cobró nueva vida a través del lujo oriental. La cruz no está hecha de un metal simple, sino de oro, enteramente decorada con diamantes y rubíes. Fíjense en cómo las piedras no están simplemente incrustadas; forman patrones que recuerdan flores y estrellas, típicos de la estética india. En el centro de la cruz, la disposición de los rubíes crea un punto de luz intenso que atrae la mirada de inmediato. Miren ahora las vinajeras, los pequeños recipientes donde se guardaba el vino y el agua. Lo que las hace extraordinarias es la técnica del esmalte policromo. Vean los tonos vibrantes de verde, azul y rojo que decoran la superficie dorada. Estas piezas son clasificadas como Tesoro Nacional precisamente por esta mezcla: la forma es europea y católica, pero el alma y la técnica son indias.`,
+    'fr-FR': `À première vue, ces objets peuvent sembler familiers : une croix et deux petits récipients, les burettes, utilisés lors des cérémonies religieuses. Mais si vous regardez de plus près, vous réaliserez que ces pièces sont tout sauf ordinaires. Nous avons voyagé de l'Europe jusqu'à l'Inde moghole du XVIIIe siècle, où l'art sacré chrétien a trouvé une nouvelle vie à travers le luxe oriental. La croix n'est pas faite d'un métal simple, mais d'or, entièrement décorée de diamants et de rubis. Remarquez comment les pierres ne sont pas simplement serties ; elles forment des motifs évoquant des fleurs et des étoiles, typiques de l'esthétique indienne. Au centre de la croix, la disposition des rubis crée un point de lumière intense qui attire immédiatement le regard. Regardez maintenant les burettes, les petits récipients qui contenaient le vin et l'eau. Ce qui les rend extraordinaires, c'est la technique de l'émail polychrome. Voyez les tons vibrants de vert, de bleu et de rouge qui décorent la surface dorée. Ces pièces sont classées Trésor National précisément en raison de ce mélange : la forme est européenne et catholique, mais l'âme et la technique sont indiennes.`,
+    'de-DE': `Auf den ersten Blick mögen diese Gegenstände vertraut erscheinen: ein Kreuz und zwei kleine Behälter, die Messkännchen, die bei religiösen Zeremonien verwendet werden. Wenn Sie aber genauer hinsehen, werden Sie feststellen, dass diese Stücke alles andere als gewöhnlich sind. Wir sind von Europa in das Mogulreich des 18. Jahrhunderts gereist, wo christliche Sakralkunst durch den Luxus des Orients neues Leben gewann. Das Kreuz ist nicht aus einfachem Metall gefertigt, sondern aus Gold, vollständig mit Diamanten und Rubinen verziert. Beachten Sie, wie die Steine nicht nur eingesetzt sind; sie bilden Muster, die an Blumen und Sterne erinnern, typisch für die indische Ästhetik. In der Mitte des Kreuzes schafft die Anordnung der Rubine einen intensiven Lichtpunkt, der sofort das Auge auf sich zieht. Betrachten Sie nun die Messkännchen, die kleinen Behälter für Wein und Wasser. Was sie außergewöhnlich macht, ist die Technik des polychromen Emails. Sehen Sie die lebhaften Töne von Grün, Blau und Rot, die die Goldoberfläche schmücken. Diese Stücke werden genau wegen dieser Mischung als Nationales Kulturgut eingestuft: Die Form ist europäisch und katholisch, aber die Seele und Technik sind indisch.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

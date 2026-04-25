@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Par de Pulseiras – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Par de Pulseiras</h1>
+  <p class="obra-meta">Desconhecido (ourivesaria europeia) · Séc. XVIII · Ouro, prata e diamantes</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Estamos perante duas peças idênticas, desenhadas para serem usadas em conjunto, que representam o que de melhor se produzia na Europa do século XVIII.</p><p>Ao olharem para elas, tentem imaginar o movimento e a luz de um salão de baile.</p><p>Estas braceletes não foram feitas apenas para adornar; foram feitas para impressionar.</p><p>Cada bracelete é composta por sete placas articuladas, o que permitia que a peça se moldasse perfeitamente ao pulso de quem a usava.</p><p>A estrutura é feita em ouro e prata, mas o que realmente capta a nossa atenção são os diamantes.</p><p>Reparem como as pedras não têm todas o mesmo tamanho: os diamantes maiores, ao centro, são rodeados por pedras mais pequenas, criando um efeito de profundidade e um brilho que muda conforme o ângulo de onde as observamos.</p><p>Se olharem bem de perto, verão motivos que lembram laços e flores, muito ao gosto do estilo Rococó.</p><p>No século XVIII, ainda não existia luz elétrica, por isso os joalheiros desenhavam estas peças para que reluzissem intensamente sob a luz das velas, criando reflexos quase mágicos.</p><p>Possuir um par de braceletes desta qualidade era um sinal claro de riqueza e de uma posição social elevadíssima.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Estamos perante duas peças idênticas, desenhadas para serem usadas em conjunto, que representam o que de melhor se produzia na Europa do século XVIII. Ao olharem para elas, tentem imaginar o movimento e a luz de um salão de baile. Estas braceletes não foram feitas apenas para adornar; foram feitas para impressionar. Cada bracelete é composta por sete placas articuladas, o que permitia que a peça se moldasse perfeitamente ao pulso de quem a usava. A estrutura é feita em ouro e prata, mas o que realmente capta a nossa atenção são os diamantes. Reparem como as pedras não têm todas o mesmo tamanho: os diamantes maiores, ao centro, são rodeados por pedras mais pequenas, criando um efeito de profundidade e um brilho que muda conforme o ângulo de onde as observamos. Se olharem bem de perto, verão motivos que lembram laços e flores, muito ao gosto do estilo Rococó. No século XVIII, ainda não existia luz elétrica, por isso os joalheiros desenhavam estas peças para que reluzissem intensamente sob a luz das velas, criando reflexos quase mágicos. Possuir um par de braceletes desta qualidade era um sinal claro de riqueza e de uma posição social elevadíssima.`,
+    'en-GB': `Before you stand two identical pieces, designed to be worn together, representing the finest that European jewellery of the eighteenth century had to offer. As you look at them, try to imagine the movement and light of a grand ballroom. These bracelets were not made merely to adorn; they were made to impress. Each bracelet is composed of seven articulated plaques, which allowed the piece to fit perfectly to the wearer's wrist. The structure is made of gold and silver, but what truly captures our attention are the diamonds. Notice how the stones are not all the same size: the larger diamonds at the centre are surrounded by smaller stones, creating an effect of depth and a brilliance that changes depending on the angle from which we observe them. Look closely and you will see motifs resembling bows and flowers, very much in keeping with the Rococo style. In the eighteenth century, electric light did not yet exist, so jewellers designed these pieces to shine intensely in candlelight, creating almost magical reflections. To own a pair of bracelets of this quality was a clear sign of wealth and an exceptionally high social standing.`,
+    'es-ES': `Ante ustedes se encuentran dos piezas idénticas, diseñadas para usarse juntas, que representan lo mejor que la joyería europea del siglo XVIII tenía para ofrecer. Al mirarlas, intenten imaginar el movimiento y la luz de un gran salón de baile. Estas pulseras no fueron hechas simplemente para adornar; fueron hechas para impresionar. Cada pulsera está compuesta por siete placas articuladas, lo que permitía que la pieza se adaptara perfectamente a la muñeca de quien la llevaba. La estructura está hecha en oro y plata, pero lo que realmente capta nuestra atención son los diamantes. Fíjense en cómo las piedras no tienen todas el mismo tamaño: los diamantes más grandes, en el centro, están rodeados por piedras más pequeñas, creando un efecto de profundidad y un brillo que cambia según el ángulo desde el que las observamos. Mirad de cerca y veréis motivos que recuerdan lazos y flores, muy al gusto del estilo Rococó. En el siglo XVIII, aún no existía la luz eléctrica, por lo que los joyeros diseñaban estas piezas para que brillaran intensamente bajo la luz de las velas.`,
+    'fr-FR': `Devant vous se trouvent deux pièces identiques, conçues pour être portées ensemble, représentant le meilleur de la bijouterie européenne du XVIIIe siècle. En les regardant, essayez d'imaginer le mouvement et la lumière d'un grand bal. Ces bracelets n'ont pas été faits simplement pour orner ; ils ont été faits pour impressionner. Chaque bracelet est composé de sept plaques articulées, ce qui permettait à la pièce de s'adapter parfaitement au poignet de celle qui la portait. La structure est en or et en argent, mais ce qui retient vraiment notre attention, ce sont les diamants. Remarquez comment les pierres ne sont pas toutes de la même taille : les plus grands diamants, au centre, sont entourés de pierres plus petites, créant un effet de profondeur et un éclat qui change selon l'angle d'observation. Regardez de près et vous verrez des motifs évoquant des nœuds et des fleurs, très caractéristiques du style Rococo. Au XVIIIe siècle, la lumière électrique n'existait pas encore, aussi les joailliers concevaient-ils ces pièces pour qu'elles brillent intensément à la lueur des bougies.`,
+    'de-DE': `Vor Ihnen stehen zwei identische Stücke, die dazu bestimmt waren, gemeinsam getragen zu werden, und die das Beste repräsentieren, was die europäische Schmuckkunst des 18. Jahrhunderts zu bieten hatte. Versuchen Sie beim Betrachten, sich die Bewegung und das Licht eines großen Ballsaals vorzustellen. Diese Armbänder wurden nicht nur zum Schmücken angefertigt; sie wurden geschaffen, um zu beeindrucken. Jedes Armband besteht aus sieben gelenkigen Platten, die es ermöglichten, dass sich das Stück perfekt an das Handgelenk der Trägerin anpasste. Die Struktur ist aus Gold und Silber gefertigt, aber was wirklich unsere Aufmerksamkeit auf sich zieht, sind die Diamanten. Beachten Sie, dass die Steine nicht alle gleich groß sind: Die größeren Diamanten in der Mitte werden von kleineren Steinen umgeben, was einen Tiefeneffekt und einen Glanz erzeugt, der sich je nach Betrachtungswinkel verändert. Im 18. Jahrhundert gab es noch kein elektrisches Licht, daher entwarfen Juweliere diese Stücke so, dass sie im Kerzenlicht intensiv leuchten und fast magische Reflexe erzeugen würden.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

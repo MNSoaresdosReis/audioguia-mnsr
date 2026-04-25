@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Autorretrato – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Autorretrato</h1>
+  <p class="obra-meta">Aurélia de Souza · c. 1900 · Óleo sobre tela</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Ao entrar nesta nova sala, somos recebidos pelo olhar direto e profundo de Aurélia de Souza.</p><p>Nascida no Chile mas criada no Porto, na Quinta da China, Aurélia foi uma mulher extraordinária que desafiou as convenções do seu tempo.</p><p>No final do século XIX, o mundo da arte era dominado por homens; as mulheres eram frequentemente remetidas para temas femininos, como flores ou cenas domésticas.</p><p>Aurélia, porém, afirmou-se como uma das maiores pintoras do seu tempo, estudando em Paris e viajando pela Europa para beber das fontes dos grandes mestres.</p><p>Este Autorretrato, pintado por volta de 1900, é muito mais do que um simples registo do seu rosto.</p><p>Observe a coragem da sua pose: ela olha-nos de frente, com uma frontalidade absoluta que era rara para uma mulher na época.</p><p>É uma afirmação de identidade e de autoridade como artista.</p><p>A primeira coisa que salta à vista é o vibrante casaco vermelho.</p><p>Esta mancha de cor intensa contrasta com o fundo negro e profundo, fazendo com que o rosto de Aurélia pareça emergir da escuridão.</p><p>O seu rosto, pálido e sereno, funciona quase como uma máscara de luz, revelando uma mulher pensativa, decidida e talvez um pouco enigmática.</p><p>Esta obra é hoje considerada um tesouro nacional, não só pela sua técnica impecável, mas pelo grito silencioso de liberdade que representa para todas as mulheres na arte.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Ao entrar nesta nova sala, somos recebidos pelo olhar direto e profundo de Aurélia de Souza. Nascida no Chile mas criada no Porto, na Quinta da China, Aurélia foi uma mulher extraordinária que desafiou as convenções do seu tempo. No final do século XIX, o mundo da arte era dominado por homens; as mulheres eram frequentemente remetidas para temas femininos, como flores ou cenas domésticas. Aurélia, porém, afirmou-se como uma das maiores pintoras do seu tempo, estudando em Paris e viajando pela Europa para beber das fontes dos grandes mestres. Este Autorretrato, pintado por volta de 1900, é muito mais do que um simples registo do seu rosto. Observe a coragem da sua pose: ela olha-nos de frente, com uma frontalidade absoluta que era rara para uma mulher na época. É uma afirmação de identidade e de autoridade como artista. A primeira coisa que salta à vista é o vibrante casaco vermelho. Esta mancha de cor intensa contrasta com o fundo negro e profundo, fazendo com que o rosto de Aurélia pareça emergir da escuridão. O seu rosto, pálido e sereno, funciona quase como uma máscara de luz, revelando uma mulher pensativa, decidida e talvez um pouco enigmática. Esta obra é hoje considerada um tesouro nacional, não só pela sua técnica impecável, mas pelo grito silencioso de liberdade que representa para todas as mulheres na arte.`,
+    'en-GB': `As you enter this new room, you are met by the direct and profound gaze of Aurélia de Souza. Born in Chile but raised in Porto, at the Quinta da China, Aurélia was an extraordinary woman who challenged the conventions of her time. In the late nineteenth century, the art world was dominated by men; women were frequently confined to so-called feminine subjects, such as flowers or domestic scenes. Yet Aurélia established herself as one of the greatest painters of her era, studying in Paris and travelling across Europe to learn from the great masters. This Self-Portrait, painted around 1900, is far more than a simple record of her face. Observe the courage of her pose: she looks directly at us with an absolute directness that was rare for a woman at the time. It is an assertion of identity and authority as an artist. The first thing that catches the eye is the vibrant red jacket. This intense burst of colour contrasts with the deep black background, making Aurélia's face appear to emerge from the darkness. Her pale and serene face functions almost as a mask of light, revealing a thoughtful, determined, and perhaps slightly enigmatic woman. This work is today considered a national treasure, not only for its impeccable technique, but for the silent cry of freedom it represents for all women in art.`,
+    'es-ES': `Al entrar en esta nueva sala, somos recibidos por la mirada directa y profunda de Aurélia de Souza. Nacida en Chile pero criada en Oporto, en la Quinta da China, Aurélia fue una mujer extraordinaria que desafió las convenciones de su tiempo. A finales del siglo XIX, el mundo del arte estaba dominado por hombres; las mujeres eran frecuentemente relegadas a temas considerados femeninos, como flores o escenas domésticas. Sin embargo, Aurélia se afirmó como una de las mejores pintoras de su época, estudiando en París y viajando por Europa para aprender de los grandes maestros. Este Autorretrato, pintado hacia 1900, es mucho más que un simple registro de su rostro. Observe la valentía de su pose: nos mira de frente, con una frontalidad absoluta que era poco común en una mujer de la época. Es una afirmación de identidad y de autoridad como artista. Lo primero que salta a la vista es la vibrante chaqueta roja. Esta mancha de color intenso contrasta con el fondo negro y profundo, haciendo que el rostro de Aurélia parezca emerger de la oscuridad. Esta obra es hoy considerada un tesoro nacional, no solo por su técnica impecable, sino por el grito silencioso de libertad que representa para todas las mujeres en el arte.`,
+    'fr-FR': `En entrant dans cette nouvelle salle, nous sommes accueillis par le regard direct et profond d'Aurélia de Souza. Née au Chili mais élevée à Porto, à la Quinta da China, Aurélia fut une femme extraordinaire qui défia les conventions de son temps. À la fin du XIXe siècle, le monde de l'art était dominé par les hommes ; les femmes étaient fréquemment cantonnées à des sujets dits féminins, comme les fleurs ou les scènes domestiques. Pourtant, Aurélia s'est imposée comme l'une des plus grandes peintres de son époque, étudiant à Paris et voyageant à travers l'Europe pour s'inspirer des grands maîtres. Ce Portrait, peint vers 1900, est bien plus qu'un simple relevé de son visage. Observez le courage de sa pose : elle nous regarde de face, avec une frontalité absolue qui était rare pour une femme à l'époque. C'est une affirmation d'identité et d'autorité en tant qu'artiste. La première chose qui saute aux yeux est la veste rouge vif. Cette touche de couleur intense contraste avec le fond noir et profond, faisant paraître le visage d'Aurélia émerger de l'obscurité. Cette œuvre est aujourd'hui considérée comme un trésor national, non seulement pour sa technique impeccable, mais pour le cri silencieux de liberté qu'elle représente pour toutes les femmes dans l'art.`,
+    'de-DE': `Beim Betreten dieses neuen Raumes werden wir vom direkten und tiefgründigen Blick von Aurélia de Souza empfangen. In Chile geboren, aber in Porto aufgewachsen, auf der Quinta da China, war Aurélia eine außergewöhnliche Frau, die die Konventionen ihrer Zeit herausforderte. Ende des 19. Jahrhunderts wurde die Kunstwelt von Männern dominiert; Frauen wurden häufig auf sogenannte feminine Themen beschränkt, wie Blumen oder häusliche Szenen. Dennoch etablierte sich Aurélia als eine der bedeutendsten Malerinnen ihrer Zeit, studierte in Paris und reiste durch Europa, um von den großen Meistern zu lernen. Dieses Selbstporträt, das um 1900 gemalt wurde, ist weit mehr als eine schlichte Aufzeichnung ihres Gesichts. Beachten Sie den Mut ihrer Pose: Sie blickt uns direkt an, mit einer Direktheit, die für eine Frau damals ungewöhnlich war. Es ist eine Behauptung von Identität und Autorität als Künstlerin. Das Erste, was ins Auge fällt, ist die leuchtend rote Jacke. Dieser intensive Farbfleck kontrastiert mit dem tiefen schwarzen Hintergrund und lässt Aurélias Gesicht aus der Dunkelheit hervorzutreten scheinen. Dieses Werk gilt heute als nationales Kulturgut, nicht nur für seine tadellose Technik, sondern für den stillen Aufschrei der Freiheit, den es für alle Frauen in der Kunst darstellt.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

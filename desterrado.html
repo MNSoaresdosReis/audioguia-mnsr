@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>O Desterrado – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">O Desterrado</h1>
+  <p class="obra-meta">António Soares dos Reis · c. 1872 · Mármore de Carrara</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Nesta sala, encontramos a obra que dá alma a este museu: O Desterrado, de António Soares dos Reis.</p><p>António Soares dos Reis foi um dos maiores escultores portugueses de sempre.</p><p>Natural de Vila Nova de Gaia, foi um artista de uma sensibilidade fora do comum, mas também de uma vida marcada pela melancolia.</p><p>Esta escultura foi criada em Roma, quando o artista tinha apenas 25 anos, como prova final do seu curso.</p><p>Nela, Soares dos Reis não esculpiu apenas um corpo, mas sim um sentimento tipicamente nosso: a saudade.</p><p>À sua frente, encontra-se a figura de um homem solitário, sentado sobre uma rocha batida pelas ondas do mar.</p><p>Observe a postura do seu corpo: a cabeça ligeiramente inclinada, o olhar perdido no horizonte e a languidez dos braços e pernas.</p><p>Tudo nele respira nostalgia e um desejo profundo de regresso à pátria.</p><p>Inspirada num poema de Alexandre Herculano, esta peça é considerada uma das mais belas expressões do romantismo em Portugal.</p><p>Repare na mestria com que o escultor transformou o mármore frio de Carrara em algo que parece ter vida e calor.</p><p>A anatomia é perfeita — os músculos, os tendões e até a textura da pele são visíveis.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Nesta sala, encontramos a obra que dá alma a este museu: O Desterrado, de António Soares dos Reis. António Soares dos Reis foi um dos maiores escultores portugueses de sempre. Natural de Vila Nova de Gaia, foi um artista de uma sensibilidade fora do comum, mas também de uma vida marcada pela melancolia. Esta escultura foi criada em Roma, quando o artista tinha apenas 25 anos, como prova final do seu curso. Nela, Soares dos Reis não esculpiu apenas um corpo, mas sim um sentimento tipicamente nosso: a saudade. À sua frente, encontra-se a figura de um homem solitário, sentado sobre uma rocha batida pelas ondas do mar. Observe a postura do seu corpo: a cabeça ligeiramente inclinada, o olhar perdido no horizonte e a languidez dos braços e pernas. Tudo nele respira nostalgia e um desejo profundo de regresso à pátria. Inspirada num poema de Alexandre Herculano, esta peça é considerada uma das mais belas expressões do romantismo em Portugal. Repare na mestria com que o escultor transformou o mármore frio de Carrara em algo que parece ter vida e calor. A anatomia é perfeita — os músculos, os tendões e até a textura da pele são visíveis.`,
+    'en-GB': `In this room, we encounter the work that gives soul to this museum: The Exile, by António Soares dos Reis. Soares dos Reis was one of the greatest Portuguese sculptors of all time. Born in Vila Nova de Gaia, he was an artist of rare sensitivity, though his life was marked by deep melancholy. This sculpture was created in Rome when the artist was just 25 years old, as the final piece of his studies. In it, Soares dos Reis did not merely sculpt a body, but a feeling that is distinctly ours: saudade — a longing for what is lost. Before you stands the figure of a solitary man, seated upon a rock battered by the waves of the sea. Observe the posture of his body: the head slightly bowed, the gaze lost on the horizon, the languid drape of his arms and legs. Everything about him breathes nostalgia and a deep longing to return home. Inspired by a poem by Alexandre Herculano, this piece is considered one of the finest expressions of Romanticism in Portugal. Notice the mastery with which the sculptor transformed the cold Carrara marble into something that seems to pulse with life and warmth. The anatomy is perfect — the muscles, the tendons, and even the texture of the skin are rendered with extraordinary precision.`,
+    'es-ES': `En esta sala, encontramos la obra que da alma a este museo: El Desterrado, de António Soares dos Reis. Soares dos Reis fue uno de los más grandes escultores portugueses de todos los tiempos. Natural de Vila Nova de Gaia, fue un artista de una sensibilidad extraordinaria, aunque su vida estuvo marcada por una profunda melancolía. Esta escultura fue creada en Roma cuando el artista tenía apenas 25 años, como pieza final de sus estudios. En ella, Soares dos Reis no esculpió solo un cuerpo, sino un sentimiento típicamente nuestro: la saudade, esa añoranza por lo que se ha perdido. Ante usted se encuentra la figura de un hombre solitario, sentado sobre una roca azotada por las olas del mar. Observe la postura de su cuerpo: la cabeza ligeramente inclinada, la mirada perdida en el horizonte y la languidez de sus brazos y piernas. Todo en él respira nostalgia y un profundo deseo de regresar a la patria. Inspirada en un poema de Alexandre Herculano, esta pieza es considerada una de las más bellas expresiones del romanticismo en Portugal. Fíjese en la maestría con la que el escultor transformó el frío mármol de Carrara en algo que parece tener vida y calor.`,
+    'fr-FR': `Dans cette salle, nous découvrons l'œuvre qui donne son âme à ce musée : L'Exilé, d'António Soares dos Reis. Soares dos Reis fut l'un des plus grands sculpteurs portugais de tous les temps. Originaire de Vila Nova de Gaia, c'était un artiste d'une sensibilité rare, bien que sa vie ait été marquée par une profonde mélancolie. Cette sculpture fut créée à Rome alors que l'artiste n'avait que 25 ans, comme pièce finale de ses études. En elle, Soares dos Reis n'a pas seulement sculpté un corps, mais un sentiment typiquement portugais : la saudade, cette nostalgie pour ce qui est perdu. Devant vous se trouve la figure d'un homme solitaire, assis sur un rocher battu par les vagues. Observez la posture de son corps : la tête légèrement inclinée, le regard perdu à l'horizon et la langueur de ses bras et de ses jambes. Tout en lui respire la nostalgie et un profond désir de retourner dans sa patrie. Inspirée d'un poème d'Alexandre Herculano, cette pièce est considérée comme l'une des plus belles expressions du romantisme au Portugal. Remarquez la maîtrise avec laquelle le sculpteur a transformé le marbre froid de Carrare en quelque chose qui semble avoir vie et chaleur.`,
+    'de-DE': `In diesem Raum begegnen wir dem Werk, das diesem Museum seine Seele verleiht: Der Verbannte von António Soares dos Reis. Soares dos Reis war einer der bedeutendsten portugiesischen Bildhauer aller Zeiten. Er wurde in Vila Nova de Gaia geboren und war ein Künstler von seltener Empfindsamkeit, obwohl sein Leben von tiefer Melancholie geprägt war. Diese Skulptur entstand in Rom, als der Künstler erst 25 Jahre alt war, als abschließendes Werk seines Studiums. Darin hat Soares dos Reis nicht nur einen Körper gemeißelt, sondern ein typisch portugiesisches Gefühl: die Saudade, eine Sehnsucht nach dem Verlorenen. Vor Ihnen steht die Figur eines einsamen Mannes, der auf einem von Wellen umspülten Felsen sitzt. Beachten Sie die Haltung seines Körpers: der leicht geneigte Kopf, der in die Ferne gerichtete Blick und die Erschlaffung seiner Arme und Beine. Alles an ihm atmet Nostalgie und die tiefe Sehnsucht nach der Heimat. Inspiriert von einem Gedicht von Alexandre Herculano, gilt dieses Werk als einer der schönsten Ausdrücke der Romantik in Portugal. Beachten Sie die Meisterschaft, mit der der Bildhauer den kalten Carrara-Marmor in etwas verwandelt hat, das lebendig und warm zu sein scheint.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Busto-Relicário de São Pantaleão – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Busto-Relicário de São Pantaleão</h1>
+  <p class="obra-meta">Desconhecido · Séc. XV · Prata fundida e cinzelada</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Ao olhar para esta peça, deixamos o mármore e a pintura para mergulhar no brilho da prata e no mistério do sagrado.</p><p>Estamos perante o Busto-Relicário de São Pantaleão, uma das joias mais preciosas deste museu.</p><p>Criada no século XV, o seu autor permanece desconhecido, mas o seu talento é evidente em cada milímetro deste trabalho.</p><p>Um busto-relicário é mais do que uma escultura; é um contentor sagrado.</p><p>No seu interior, eram guardadas as relíquias — neste caso, diz-se que continha o crânio de São Pantaleão, o santo médico que é um dos padroeiros da cidade do Porto.</p><p>A primeira coisa que nos impressiona é o realismo do rosto.</p><p>Observem a serenidade da expressão, os olhos bem desenhados e, sobretudo, a perfeição dos cabelos ondulados, que parecem ter sido esculpidos fio a fio.</p><p>No peito, existe uma pequena janela ou abertura: era através daqui que os fiéis podiam ver o que estava guardado lá dentro.</p><p>Esta obra não é apenas um objeto de arte; é um símbolo da história do Porto.</p><p>Estas relíquias terão chegado à cidade no século XV, trazidas por arménios que fugiam da guerra, e foram depositadas na Sé do Porto.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Ao olhar para esta peça, deixamos o mármore e a pintura para mergulhar no brilho da prata e no mistério do sagrado. Estamos perante o Busto-Relicário de São Pantaleão, uma das joias mais preciosas deste museu. Criada no século XV, o seu autor permanece desconhecido, mas o seu talento é evidente em cada milímetro deste trabalho. Um busto-relicário é mais do que uma escultura; é um contentor sagrado. No seu interior, eram guardadas as relíquias — neste caso, diz-se que continha o crânio de São Pantaleão, o santo médico que é um dos padroeiros da cidade do Porto. A primeira coisa que nos impressiona é o realismo do rosto. Observem a serenidade da expressão, os olhos bem desenhados e, sobretudo, a perfeição dos cabelos ondulados, que parecem ter sido esculpidos fio a fio. No peito, existe uma pequena janela ou abertura: era através daqui que os fiéis podiam ver o que estava guardado lá dentro. Esta obra não é apenas um objeto de arte; é um símbolo da história do Porto. Estas relíquias terão chegado à cidade no século XV, trazidas por arménios que fugiam da guerra, e foram depositadas na Sé do Porto.`,
+    'en-GB': `As we turn to this piece, we leave behind marble and painting to immerse ourselves in the brilliance of silver and the mystery of the sacred. Before us stands the Reliquary Bust of Saint Pantaleon, one of the most precious jewels in this museum. Created in the fifteenth century, its maker remains unknown, yet their talent is evident in every millimetre of this work. A reliquary bust is more than a sculpture; it is a sacred container. Inside, relics were kept — in this case, it is said to have held the skull of Saint Pantaleon, the physician-saint who is one of the patron saints of the city of Porto. The first thing that strikes us is the realism of the face. Observe the serenity of the expression, the carefully rendered eyes, and above all, the perfection of the wavy hair, which appears to have been sculpted strand by strand. On the chest, there is a small window or opening: it was through here that the faithful could glimpse what was kept inside. This work is not merely an object of art; it is a symbol of the history of Porto. These relics are said to have arrived in the city in the fifteenth century, brought by Armenians fleeing war, and were deposited in Porto Cathedral.`,
+    'es-ES': `Al mirar esta pieza, dejamos el mármol y la pintura para sumergirnos en el brillo de la plata y el misterio de lo sagrado. Ante nosotros se encuentra el Busto-Relicario de San Pantaleón, una de las joyas más preciosas de este museo. Creado en el siglo XV, su autor permanece desconocido, pero su talento es evidente en cada milímetro de este trabajo. Un busto-relicario es más que una escultura; es un contenedor sagrado. En su interior se guardaban las reliquias — en este caso, se dice que contenía el cráneo de San Pantaleón, el santo médico que es uno de los patronos de la ciudad de Oporto. Lo primero que nos impresiona es el realismo del rostro. Observen la serenidad de la expresión, los ojos bien definidos y, sobre todo, la perfección de los cabellos ondulados, que parecen haber sido esculpidos cabello a cabello. En el pecho, existe una pequeña ventana o abertura: era a través de ella que los fieles podían ver lo que había guardado dentro. Esta obra no es solo un objeto de arte; es un símbolo de la historia de Oporto.`,
+    'fr-FR': `En contemplant cette pièce, nous quittons le marbre et la peinture pour nous immerger dans l'éclat de l'argent et le mystère du sacré. Devant nous se dresse le Buste-Reliquaire de Saint Pantaléon, l'un des joyaux les plus précieux de ce musée. Créé au XVe siècle, son auteur reste inconnu, mais son talent est évident dans chaque millimètre de ce travail. Un buste-reliquaire est bien plus qu'une sculpture ; c'est un contenant sacré. À l'intérieur étaient conservées des reliques — dans ce cas, on dit qu'il contenait le crâne de Saint Pantaléon, le saint médecin qui est l'un des saints patrons de la ville de Porto. La première chose qui nous frappe est le réalisme du visage. Observez la sérénité de l'expression, les yeux bien dessinés et, surtout, la perfection des cheveux ondulés, qui semblent avoir été sculptés brin par brin. Sur la poitrine, il y a une petite fenêtre ou ouverture : c'est par là que les fidèles pouvaient apercevoir ce qui était gardé à l'intérieur. Cette œuvre n'est pas seulement un objet d'art ; c'est un symbole de l'histoire de Porto.`,
+    'de-DE': `Bei diesem Stück verlassen wir Marmor und Malerei, um uns in den Glanz des Silbers und das Geheimnis des Heiligen zu vertiefen. Vor uns steht der Reliquienbüste des Heiligen Pantaleon, eines der kostbarsten Juwelen dieses Museums. Im 15. Jahrhundert geschaffen, bleibt der Schöpfer unbekannt, aber sein Talent ist in jedem Millimeter dieser Arbeit erkennbar. Eine Reliquienbüste ist mehr als eine Skulptur; sie ist ein heiliger Behälter. In ihrem Inneren wurden Reliquien aufbewahrt — in diesem Fall soll sie den Schädel des Heiligen Pantaleon enthalten haben, des Arzt-Heiligen, der einer der Schutzpatrone der Stadt Porto ist. Das Erste, was uns beeindruckt, ist der Realismus des Gesichts. Beachten Sie die Ruhe des Ausdrucks, die sorgfältig gestalteten Augen und vor allem die Perfektion der gewellten Haare, die Strähne für Strähne gemeißelt zu sein scheinen. Auf der Brust befindet sich ein kleines Fenster oder eine Öffnung: Durch diese konnten die Gläubigen sehen, was darin aufbewahrt wurde. Dieses Werk ist nicht nur ein Kunstobjekt; es ist ein Symbol der Geschichte von Porto.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

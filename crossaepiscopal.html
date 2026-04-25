@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Crossa de Báculo Episcopal – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Crossa de Báculo Episcopal</h1>
+  <p class="obra-meta">Antonio Arrighi · Séc. XVIII · Ouro, prata e pedras preciosas</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Convido-vos agora a observar o esplendor do Barroco nesta Crossa de Báculo Episcopal.</p><p>Esta peça, que seria a parte superior do cajado de um bispo, é uma obra-prima de Antonio Arrighi, um dos mais famosos ourives de Roma no século XVIII, cuja fama chegou até à corte portuguesa de D.</p><p>João V.</p><p>Um báculo não é apenas um adereço; ele representa o cajado do pastor que guia o seu rebanho, mas aqui, o metal precioso eleva esse simbolismo a um nível de luxo extraordinário.</p><p>Reparem na forma em caracol, ou voluta, que define a crossa.</p><p>Toda a superfície é trabalhada com uma minúcia incrível, onde o ouro e a prata se misturam em decorações de conchas, folhas de acanto e flores.</p><p>É o estilo Barroco no seu estado mais puro: dinâmico, cheio de curvas e de luz.</p><p>No centro da curva, vemos uma cena de grande delicadeza: a representação da Anunciação, com a pequena figura da Virgem Maria e do Anjo Gabriel, trabalhadas com um detalhe impressionante para uma escala tão reduzida.</p><p>Aqui, Arrighi esculpiu pequenas figuras de santos e anjos entre colunas e nichos, criando quase uma pequena catedral em miniatura.</p><p>Esta crossa é um testemunho da época em que Portugal, graças ao ouro do Brasil, encomendava as melhores peças de arte aos mestres italianos.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Convido-vos agora a observar o esplendor do Barroco nesta Crossa de Báculo Episcopal. Esta peça, que seria a parte superior do cajado de um bispo, é uma obra-prima de Antonio Arrighi, um dos mais famosos ourives de Roma no século XVIII, cuja fama chegou até à corte portuguesa de D. João V. Um báculo não é apenas um adereço; ele representa o cajado do pastor que guia o seu rebanho, mas aqui, o metal precioso eleva esse simbolismo a um nível de luxo extraordinário. Reparem na forma em caracol, ou voluta, que define a crossa. Toda a superfície é trabalhada com uma minúcia incrível, onde o ouro e a prata se misturam em decorações de conchas, folhas de acanto e flores. É o estilo Barroco no seu estado mais puro: dinâmico, cheio de curvas e de luz. No centro da curva, vemos uma cena de grande delicadeza: a representação da Anunciação, com a pequena figura da Virgem Maria e do Anjo Gabriel, trabalhadas com um detalhe impressionante para uma escala tão reduzida. Aqui, Arrighi esculpiu pequenas figuras de santos e anjos entre colunas e nichos, criando quase uma pequena catedral em miniatura. Esta crossa é um testemunho da época em que Portugal, graças ao ouro do Brasil, encomendava as melhores peças de arte aos mestres italianos.`,
+    'en-GB': `I now invite you to admire the splendour of the Baroque in this Episcopal Crozier Head. This piece, which would have formed the upper part of a bishop's staff, is a masterwork by Antonio Arrighi, one of the most celebrated goldsmiths in Rome during the eighteenth century, whose fame reached the Portuguese court of King John V. A crozier is not merely an ornament; it represents the shepherd's crook that guides the flock, but here, the precious metal elevates that symbolism to an extraordinary level of luxury. Notice the spiral, or volute, shape that defines the crozier. The entire surface is worked with incredible intricacy, where gold and silver intertwine in decorations of shells, acanthus leaves, and flowers. It is the Baroque style in its purest form: dynamic, full of curves and light. At the centre of the curve, we see a scene of great delicacy: the Annunciation, with the tiny figures of the Virgin Mary and the Angel Gabriel, crafted with astonishing detail at such a small scale. Arrighi also sculpted small figures of saints and angels between columns and niches, creating what is almost a miniature cathedral. This crozier is a testament to the era when Portugal, enriched by Brazilian gold, commissioned the finest works of art from the Italian masters.`,
+    'es-ES': `Les invito ahora a admirar el esplendor del Barroco en esta Cabeza de Báculo Episcopal. Esta pieza, que sería la parte superior del cayado de un obispo, es una obra maestra de Antonio Arrighi, uno de los orfebres más famosos de Roma en el siglo XVIII, cuya fama llegó hasta la corte portuguesa de D. Juan V. Un báculo no es solo un adorno; representa el cayado del pastor que guía a su rebaño, pero aquí, el metal precioso eleva ese simbolismo a un nivel de lujo extraordinario. Fíjense en la forma de caracol, o voluta, que define la cabeza del báculo. Toda la superficie está trabajada con una minuciosidad increíble, donde el oro y la plata se mezclan en decoraciones de conchas, hojas de acanto y flores. Es el estilo Barroco en su estado más puro: dinámico, lleno de curvas y de luz. En el centro de la curva, vemos una escena de gran delicadeza: la Anunciación, con las pequeñas figuras de la Virgen María y el Ángel Gabriel, trabajadas con un detalle impresionante para una escala tan reducida. Esta cabeza de báculo es un testimonio de la época en que Portugal, gracias al oro de Brasil, encargaba las mejores obras de arte a los maestros italianos.`,
+    'fr-FR': `Je vous invite maintenant à admirer la splendeur du Baroque dans cette Crosse de Crosse Épiscopale. Cette pièce, qui constituait la partie supérieure de la crosse d'un évêque, est un chef-d'œuvre d'Antonio Arrighi, l'un des orfèvres les plus célèbres de Rome au XVIIIe siècle, dont la renommée atteignit la cour portugaise de Jean V. Une crosse n'est pas simplement un ornement ; elle représente le bâton du berger qui guide son troupeau, mais ici, le métal précieux élève ce symbolisme à un niveau de luxe extraordinaire. Remarquez la forme en spirale, ou volute, qui définit la crosse. Toute la surface est travaillée avec une minutie incroyable, où l'or et l'argent se mélangent en décorations de coquillages, de feuilles d'acanthe et de fleurs. C'est le style Baroque dans son état le plus pur : dynamique, plein de courbes et de lumière. Au centre de la courbe, nous voyons une scène d'une grande délicatesse : l'Annonciation, avec les petites figures de la Vierge Marie et de l'Ange Gabriel, travaillées avec un détail impressionnant pour une échelle si réduite. Cette crosse est un témoignage de l'époque où le Portugal, grâce à l'or du Brésil, commandait les meilleures œuvres d'art aux maîtres italiens.`,
+    'de-DE': `Ich lade Sie nun ein, die Pracht des Barock in diesem Bischofsstabkrümmer zu bewundern. Dieses Stück, das den oberen Teil des Bischofsstabes bildete, ist ein Meisterwerk von Antonio Arrighi, einem der berühmtesten Goldschmiede Roms im 18. Jahrhundert, dessen Ruhm bis zum portugiesischen Hof von König Johann V. reichte. Ein Bischofsstab ist nicht nur ein Schmuckstück; er stellt den Hirtenstab dar, der die Herde führt, aber hier erhebt das Edelmetall dieses Sinnbild auf ein außerordentliches Luxusniveau. Beachten Sie die Spiralform, oder Volute, die den Krümmer definiert. Die gesamte Oberfläche ist mit unglaublicher Sorgfalt bearbeitet, wo Gold und Silber sich in Dekorationen von Muscheln, Akanthusblättern und Blumen vermischen. Es ist der Barockstil in seiner reinsten Form: dynamisch, voller Kurven und Licht. In der Mitte der Kurve sehen wir eine Szene von großer Zartheit: die Verkündigung, mit den kleinen Figuren der Jungfrau Maria und des Erzengels Gabriel, mit beeindruckender Detailgenauigkeit in so kleinem Maßstab gearbeitet. Dieser Krümmer ist ein Zeugnis der Ära, in der Portugal dank des brasilianischen Goldes die besten Kunstwerke bei den italienischen Meistern in Auftrag gab.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

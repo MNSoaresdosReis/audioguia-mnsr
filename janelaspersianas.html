@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Janela das Persianas Azuis – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Janela das Persianas Azuis</h1>
+  <p class="obra-meta">Henrique Pousão · 1882 · Óleo sobre tela</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Nesta pequena tela, Henrique Pousão oferece-nos um dos momentos mais poéticos e modernos da sua estada em Itália.</p><p>A Janela das Persianas Azuis não é apenas a pintura de um objeto, mas sim um estudo sobre a luz, o silêncio e o tempo.</p><p>O que nos prende o olhar é o contraste vibrante entre o azul luminoso das persianas e o branco ofuscante da parede de cal, castigada pelo sol do Mediterrâneo.</p><p>Observe como o artista utiliza a sombra projetada das persianas para dar profundidade à fachada, criando um jogo rítmico de linhas e cores.</p><p>No parapeito, um pequeno vaso com flores vermelhas introduz uma nota de cor quente que rompe com a frieza do azul e do branco, conferindo vida a um cenário aparentemente deserto.</p><p>Esta obra é um exemplo perfeito de como Pousão conseguia transformar um detalhe quotidiano e banal numa composição de uma beleza quase abstrata, onde a simplicidade dos elementos revela uma enorme complexidade visual.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Nesta pequena tela, Henrique Pousão oferece-nos um dos momentos mais poéticos e modernos da sua estada em Itália. A Janela das Persianas Azuis não é apenas a pintura de um objeto, mas sim um estudo sobre a luz, o silêncio e o tempo. O que nos prende o olhar é o contraste vibrante entre o azul luminoso das persianas e o branco ofuscante da parede de cal, castigada pelo sol do Mediterrâneo. Observe como o artista utiliza a sombra projetada das persianas para dar profundidade à fachada, criando um jogo rítmico de linhas e cores. No parapeito, um pequeno vaso com flores vermelhas introduz uma nota de cor quente que rompe com a frieza do azul e do branco, conferindo vida a um cenário aparentemente deserto. Esta obra é um exemplo perfeito de como Pousão conseguia transformar um detalhe quotidiano e banal numa composição de uma beleza quase abstrata, onde a simplicidade dos elementos revela uma enorme complexidade visual.`,
+    'en-GB': `In this small canvas, Henrique Pousão offers us one of the most poetic and modern moments of his stay in Italy. The Window with Blue Shutters is not simply the painting of an object, but a study of light, silence, and time. What holds our gaze is the vibrant contrast between the luminous blue of the shutters and the dazzling white of the lime-washed wall, scorched by the Mediterranean sun. Observe how the artist uses the shadows cast by the shutters to give depth to the façade, creating a rhythmic interplay of lines and colours. On the windowsill, a small vase of red flowers introduces a note of warm colour that breaks with the coolness of the blue and white, breathing life into an otherwise deserted scene. This work is a perfect example of how Pousão could transform an everyday, unremarkable detail into a composition of near-abstract beauty, where the simplicity of the elements reveals an enormous visual complexity.`,
+    'es-ES': `En este pequeño lienzo, Henrique Pousão nos ofrece uno de los momentos más poéticos y modernos de su estancia en Italia. La Ventana de las Persianas Azules no es simplemente la pintura de un objeto, sino un estudio sobre la luz, el silencio y el tiempo. Lo que retiene nuestra mirada es el contraste vibrante entre el azul luminoso de las persianas y el blanco deslumbrante de la pared encalada, castigada por el sol mediterráneo. Observe cómo el artista utiliza la sombra proyectada de las persianas para dar profundidad a la fachada, creando un juego rítmico de líneas y colores. En el alféizar, un pequeño jarrón con flores rojas introduce una nota de color cálido que rompe con la frialdad del azul y el blanco, dando vida a un escenario aparentemente desierto. Esta obra es un ejemplo perfecto de cómo Pousão conseguía transformar un detalle cotidiano y banal en una composición de una belleza casi abstracta.`,
+    'fr-FR': `Dans cette petite toile, Henrique Pousão nous offre l'un des moments les plus poétiques et modernes de son séjour en Italie. La Fenêtre aux Persiennes Bleues n'est pas simplement la peinture d'un objet, mais une étude sur la lumière, le silence et le temps. Ce qui retient notre regard, c'est le contraste vibrant entre le bleu lumineux des persiennes et le blanc éblouissant du mur blanchi à la chaux, brûlé par le soleil méditerranéen. Observez comment l'artiste utilise l'ombre projetée des persiennes pour donner de la profondeur à la façade, créant un jeu rythmique de lignes et de couleurs. Sur le rebord de la fenêtre, un petit vase de fleurs rouges introduit une note de couleur chaude qui rompt avec la fraîcheur du bleu et du blanc, insufflant de la vie à un décor apparemment désert. Cette œuvre est un exemple parfait de la manière dont Pousão parvenait à transformer un détail quotidien et banal en une composition d'une beauté presque abstraite.`,
+    'de-DE': `In dieser kleinen Leinwand bietet uns Henrique Pousão einen der poetischsten und modernsten Momente seines Aufenthalts in Italien. Das Fenster mit den blauen Jalousien ist nicht nur die Malerei eines Gegenstandes, sondern eine Studie über Licht, Stille und Zeit. Was unseren Blick fesselt, ist der lebhafte Kontrast zwischen dem leuchtenden Blau der Jalousien und dem blendenden Weiß der weißgetünchten Wand, die von der Mittelmeersonne verbrannt wird. Beachten Sie, wie der Künstler den Schatten der Jalousien nutzt, um der Fassade Tiefe zu verleihen und ein rhythmisches Spiel aus Linien und Farben zu schaffen. Auf dem Fensterbrett führt eine kleine Vase mit roten Blumen eine Note warmer Farbe ein, die den Kühlcharakter des Blaus und Weiß unterbricht und einem scheinbar verlassenen Schauplatz Leben einhaucht. Dieses Werk ist ein perfektes Beispiel dafür, wie Pousão ein alltägliches, banales Detail in eine Komposition von nahezu abstrakter Schönheit verwandeln konnte.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

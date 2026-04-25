@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Escultura do Conde de Ferreira – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Escultura do Conde de Ferreira</h1>
+  <p class="obra-meta">António Soares dos Reis · c. 1878 · Mármore</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Neste espaço, convido-vos a observar uma das obras mais imponentes de António Soares dos Reis: a estátua do Conde de Ferreira.</p><p>Joaquim Ferreira dos Santos, o primeiro Conde de Ferreira, foi um dos maiores beneméritos de Portugal.</p><p>O seu legado foi transformador, permitindo a construção de 120 escolas primárias e do hospital que ainda hoje ostenta o seu nome.</p><p>Soares dos Reis foi o escolhido para o imortalizar, e o resultado é uma escultura que respira autoridade e, ao mesmo tempo, uma profunda humanidade.</p><p>Observem com atenção a farda de Par do Reino que o Conde veste.</p><p>Soares dos Reis esculpiu o mármore com uma precisão minuciosa, quase como se estivesse a trabalhar tecido.</p><p>Reparem nos bordados na orla da farda, onde se distinguem os símbolos do escudo português entre folhas de loureiro.</p><p>Mas o detalhe mais fascinante é o rosto.</p><p>Aproximem-se e vejam como o escultor captou a pele enrugada e a expressão serena, com um ligeiro sorriso, quase impercetível.</p><p>Muitos dizem que esta expressão reflete a satisfação do Conde pelo impacto social das suas doações.</p><p>É a imagem de um homem que sabe que a sua vida deixou um legado positivo.</p><p>Esta peça é o exemplo perfeito de como Soares dos Reis conseguia transformar um retrato oficial numa obra de arte vibrante.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Neste espaço, convido-vos a observar uma das obras mais imponentes de António Soares dos Reis: a estátua do Conde de Ferreira. Joaquim Ferreira dos Santos, o primeiro Conde de Ferreira, foi um dos maiores beneméritos de Portugal. O seu legado foi transformador, permitindo a construção de 120 escolas primárias e do hospital que ainda hoje ostenta o seu nome. Soares dos Reis foi o escolhido para o imortalizar, e o resultado é uma escultura que respira autoridade e, ao mesmo tempo, uma profunda humanidade. Observem com atenção a farda de Par do Reino que o Conde veste. Soares dos Reis esculpiu o mármore com uma precisão minuciosa, quase como se estivesse a trabalhar tecido. Reparem nos bordados na orla da farda, onde se distinguem os símbolos do escudo português entre folhas de loureiro. Mas o detalhe mais fascinante é o rosto. Aproximem-se e vejam como o escultor captou a pele enrugada e a expressão serena, com um ligeiro sorriso, quase impercetível. Muitos dizem que esta expressão reflete a satisfação do Conde pelo impacto social das suas doações. É a imagem de um homem que sabe que a sua vida deixou um legado positivo. Esta peça é o exemplo perfeito de como Soares dos Reis conseguia transformar um retrato oficial numa obra de arte vibrante.`,
+    'en-GB': `In this space, I invite you to observe one of the most imposing works by António Soares dos Reis: the statue of the Count of Ferreira. Joaquim Ferreira dos Santos, the first Count of Ferreira, was one of Portugal's greatest benefactors. His legacy was transformative, enabling the construction of 120 primary schools and the hospital that still bears his name today. Soares dos Reis was chosen to immortalise him, and the result is a sculpture that breathes authority while at the same time expressing a deep humanity. Look closely at the ceremonial uniform the Count wears. Soares dos Reis carved the marble with meticulous precision, almost as though he were working with fabric. Notice the embroidery along the edge of the tunic, where the symbols of the Portuguese coat of arms can be distinguished among laurel leaves. But the most fascinating detail is the face. Step closer and see how the sculptor captured the wrinkled skin and the serene expression, with a barely perceptible smile. Many say this expression reflects the Count's satisfaction at the social impact of his donations. It is the image of a man who knows his life has left a positive legacy. This piece is a perfect example of how Soares dos Reis could transform an official portrait into a vibrant work of art.`,
+    'es-ES': `En este espacio, les invito a observar una de las obras más imponentes de António Soares dos Reis: la estatua del Conde de Ferreira. Joaquim Ferreira dos Santos, el primer Conde de Ferreira, fue uno de los mayores benefactores de Portugal. Su legado fue transformador, permitiendo la construcción de 120 escuelas primarias y el hospital que aún hoy lleva su nombre. Soares dos Reis fue el elegido para inmortalizarlo, y el resultado es una escultura que respira autoridad y, al mismo tiempo, una profunda humanidad. Observen con atención el uniforme de Par del Reino que viste el Conde. Soares dos Reis esculpió el mármol con una precisión minuciosa, casi como si estuviera trabajando con tela. Fíjense en los bordados en el borde del uniforme, donde se distinguen los símbolos del escudo portugués entre hojas de laurel. Pero el detalle más fascinante es el rostro. Acérquense y vean cómo el escultor captó la piel arrugada y la expresión serena, con una leve sonrisa, casi imperceptible. Esta pieza es el ejemplo perfecto de cómo Soares dos Reis conseguía transformar un retrato oficial en una obra de arte vibrante.`,
+    'fr-FR': `Dans cet espace, je vous invite à observer l'une des œuvres les plus imposantes d'António Soares dos Reis : la statue du Comte de Ferreira. Joaquim Ferreira dos Santos, premier Comte de Ferreira, fut l'un des plus grands bienfaiteurs du Portugal. Son héritage fut transformateur, permettant la construction de 120 écoles primaires et de l'hôpital qui porte encore son nom aujourd'hui. Soares dos Reis fut choisi pour l'immortaliser, et le résultat est une sculpture qui respire l'autorité tout en exprimant une profonde humanité. Observez attentivement l'uniforme de pair du Royaume que porte le Comte. Soares dos Reis a sculpté le marbre avec une précision minutieuse, presque comme s'il travaillait du tissu. Remarquez les broderies sur le bord de l'uniforme, où l'on distingue les symboles du blason portugais parmi des feuilles de laurier. Mais le détail le plus fascinant est le visage. Approchez-vous et voyez comment le sculpteur a saisi la peau ridée et l'expression sereine, avec un léger sourire, presque imperceptible. Cette pièce est l'exemple parfait de la manière dont Soares dos Reis parvenait à transformer un portrait officiel en une œuvre d'art vibrante.`,
+    'de-DE': `In diesem Raum lade ich Sie ein, eines der eindrucksvollsten Werke von António Soares dos Reis zu betrachten: die Statue des Grafen von Ferreira. Joaquim Ferreira dos Santos, der erste Graf von Ferreira, war einer der größten Wohltäter Portugals. Sein Vermächtnis war bahnbrechend: Er ermöglichte den Bau von 120 Grundschulen und des Krankenhauses, das noch heute seinen Namen trägt. Soares dos Reis wurde ausgewählt, ihn zu verewigen, und das Ergebnis ist eine Skulptur, die Autorität ausstrahlt und gleichzeitig eine tiefe Menschlichkeit zeigt. Betrachten Sie sorgfältig die Uniform des Pairs des Königreichs, die der Graf trägt. Soares dos Reis meißelte den Marmor mit minutiöser Genauigkeit, fast als würde er mit Stoff arbeiten. Beachten Sie die Stickereien am Saum der Uniform, wo die Symbole des portugiesischen Wappens zwischen Lorbeerblättern zu erkennen sind. Aber das faszinierendste Detail ist das Gesicht. Treten Sie näher und sehen Sie, wie der Bildhauer die faltige Haut und den ruhigen Ausdruck mit einem kaum wahrnehmbaren Lächeln eingefangen hat. Dieses Werk ist ein perfektes Beispiel dafür, wie Soares dos Reis ein offizielles Porträt in ein lebendiges Kunstwerk verwandeln konnte.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Senhora Vestida de Preto – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Senhora Vestida de Preto</h1>
+  <p class="obra-meta">Henrique Pousão · 1882 · Óleo sobre tela</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Nesta tela, Henrique Pousão convida-nos a um momento de silêncio e introspeção.</p><p>Pintada em Roma, em 1882, a Senhora Vestida de Preto marca um contraste fascinante com as paisagens vibrantes de Capri.</p><p>Aqui, o foco não é a luz solar, mas a luz que esculpe a alma.</p><p>A figura feminina, sentada e captada de perfil, destaca-se contra um fundo propositadamente despido de decoração.</p><p>Esta escolha força o nosso olhar a concentrar-se na dignidade da modelo e na mestria do pintor.</p><p>Observe como o negro do vestido não é uma mancha única; Pousão trabalha diferentes tonalidades e brilhos para nos mostrar a textura do tecido e a forma como este cai sobre o corpo.</p><p>O rosto e as mãos, de uma brancura delicada, funcionam como pontos de luz que equilibram a composição.</p><p>A inclinação suave da cabeça e as mãos cruzadas sobre o colo sugerem um estado de melancolia ou uma calma resignada.</p><p>É uma obra que revela a versatilidade do artista: a sua capacidade de transitar entre o realismo minucioso e uma síntese quase moderna, onde o menos é, claramente, mais.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Nesta tela, Henrique Pousão convida-nos a um momento de silêncio e introspeção. Pintada em Roma, em 1882, a Senhora Vestida de Preto marca um contraste fascinante com as paisagens vibrantes de Capri. Aqui, o foco não é a luz solar, mas a luz que esculpe a alma. A figura feminina, sentada e captada de perfil, destaca-se contra um fundo propositadamente despido de decoração. Esta escolha força o nosso olhar a concentrar-se na dignidade da modelo e na mestria do pintor. Observe como o negro do vestido não é uma mancha única; Pousão trabalha diferentes tonalidades e brilhos para nos mostrar a textura do tecido e a forma como este cai sobre o corpo. O rosto e as mãos, de uma brancura delicada, funcionam como pontos de luz que equilibram a composição. A inclinação suave da cabeça e as mãos cruzadas sobre o colo sugerem um estado de melancolia ou uma calma resignada. É uma obra que revela a versatilidade do artista: a sua capacidade de transitar entre o realismo minucioso e uma síntese quase moderna, onde o menos é, claramente, mais.`,
+    'en-GB': `In this canvas, Henrique Pousão invites us into a moment of silence and introspection. Painted in Rome in 1882, the Lady in Black presents a fascinating contrast with the vibrant landscapes of Capri. Here, the focus is not on sunlight, but on the light that sculpts the soul. The female figure, seated and captured in profile, stands out against a deliberately unadorned background. This choice forces our gaze to concentrate on the dignity of the model and the mastery of the painter. Observe how the black of the dress is not a single flat tone; Pousão works with different shades and highlights to reveal the texture of the fabric and the way it falls over the body. The face and the hands, of a delicate whiteness, function as points of light that balance the composition. The gentle inclination of the head and the hands folded in the lap suggest a state of melancholy or quiet resignation. It is a work that reveals the artist's versatility: his ability to move between meticulous realism and a near-modern simplicity, where less is, unmistakably, more.`,
+    'es-ES': `En este lienzo, Henrique Pousão nos invita a un momento de silencio e introspección. Pintada en Roma en 1882, la Señora Vestida de Negro presenta un contraste fascinante con los paisajes vibrantes de Capri. Aquí, el foco no está en la luz solar, sino en la luz que esculpe el alma. La figura femenina, sentada y captada de perfil, se destaca contra un fondo deliberadamente despojado de decoración. Esta elección obliga nuestra mirada a concentrarse en la dignidad de la modelo y en la maestría del pintor. Observe cómo el negro del vestido no es una sola mancha plana; Pousão trabaja con diferentes tonalidades y brillos para mostrarnos la textura del tejido y la forma en que este cae sobre el cuerpo. El rostro y las manos, de una blancura delicada, funcionan como puntos de luz que equilibran la composición. La suave inclinación de la cabeza y las manos cruzadas sobre el regazo sugieren un estado de melancolía o una calma resignada.`,
+    'fr-FR': `Dans cette toile, Henrique Pousão nous invite à un moment de silence et d'introspection. Peinte à Rome en 1882, la Dame en Noir présente un contraste fascinant avec les paysages vibrants de Capri. Ici, l'accent n'est pas mis sur la lumière solaire, mais sur la lumière qui sculpte l'âme. La figure féminine, assise et saisie de profil, se détache sur un fond délibérément dépouillé de toute décoration. Ce choix force notre regard à se concentrer sur la dignité du modèle et la maîtrise du peintre. Observez comment le noir de la robe n'est pas une seule teinte plate ; Pousão travaille avec différentes nuances et reflets pour nous montrer la texture du tissu et la façon dont il tombe sur le corps. Le visage et les mains, d'une blancheur délicate, fonctionnent comme des points de lumière qui équilibrent la composition. La légère inclinaison de la tête et les mains croisées sur les genoux suggèrent un état de mélancolie ou une résignation tranquille.`,
+    'de-DE': `In dieser Leinwand lädt uns Henrique Pousão zu einem Moment der Stille und Innenschau ein. Das 1882 in Rom gemalte Bild der Dame in Schwarz steht in faszinantem Kontrast zu den lebhaften Landschaften von Capri. Hier liegt der Fokus nicht auf dem Sonnenlicht, sondern auf dem Licht, das die Seele formt. Die sitzende weibliche Figur, im Profil festgehalten, hebt sich gegen einen bewusst schmucklosen Hintergrund ab. Diese Wahl zwingt unseren Blick, sich auf die Würde des Modells und die Meisterschaft des Malers zu konzentrieren. Beachten Sie, wie das Schwarz des Kleides kein einheitlicher Farbton ist; Pousão arbeitet mit verschiedenen Schattierungen und Glanzlichtern, um uns die Textur des Stoffes und die Art, wie er über den Körper fällt, zu zeigen. Das Gesicht und die Hände von zarter Weiße fungieren als Lichtpunkte, die die Komposition ausbalancieren. Die sanfte Neigung des Kopfes und die auf dem Schoß gefalteten Hände deuten auf einen Zustand der Melancholie oder stiller Ergebenheit hin.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>

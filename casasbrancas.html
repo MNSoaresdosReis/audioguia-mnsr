@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Casas Brancas de Capri – Museu Nacional Soares dos Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#1a1208;color:#f0e8d8;min-height:100vh}
+.header{padding:2rem 1.5rem 1.2rem;background:#2a1f0e;border-bottom:1px solid #3a2a15}
+.museum-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:.5rem;font-weight:300}
+.obra-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;line-height:1.1;color:#f5edd8}
+.obra-meta{font-size:11px;color:#b09070;margin-top:.4rem;font-weight:300;letter-spacing:.4px}
+.content{padding:1.5rem}
+.lang-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:1rem;font-weight:400}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.8rem}
+.lang-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2a1f0e;border:1px solid #4a3820;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Lato',sans-serif;width:100%}
+.lang-btn:hover,.lang-btn.active{background:#3d2e18;border-color:#c9a96e}
+.flag{font-size:22px;line-height:1;flex-shrink:0}
+.lang-info{display:flex;flex-direction:column;text-align:left}
+.lang-name{font-size:13px;font-weight:400;color:#f0e0c0}
+.lang-native{font-size:10px;color:#9a7a55;font-weight:300}
+.play-btn{width:100%;padding:16px;background:#c9a96e;color:#1a1208;border:none;border-radius:12px;font-family:'Lato',sans-serif;font-size:14px;font-weight:400;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.play-btn:hover{background:#dbbe84}
+.play-btn:active{transform:scale(.98)}
+.play-btn.playing{background:#8a6930;color:#f0e0c0}
+.play-icon{width:18px;height:18px;flex-shrink:0}
+.status-bar{font-size:12px;color:#9a7a55;text-align:center;margin-top:10px;min-height:18px;font-style:italic}
+.divider{height:1px;background:#3a2a15;margin:1.5rem 0}
+.text-section h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;color:#c9a96e;margin-bottom:1rem;font-style:italic}
+.text-body{font-size:14px;line-height:1.85;color:#c0b090;font-weight:300}
+.text-body p{margin-bottom:1rem}
+.footer{padding:1.5rem;border-top:1px solid #3a2a15;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:11px;color:#6a5030;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="museum-tag">Museu Nacional Soares dos Reis · Tesouro Nacional</p>
+  <h1 class="obra-title">Casas Brancas de Capri</h1>
+  <p class="obra-meta">Henrique Pousão · 1882 · Óleo sobre tela</p>
+</div>
+
+<div class="content">
+  <p class="lang-label">Escolhe a língua do áudio</p>
+  <div class="lang-grid">
+    <button class="lang-btn active" onclick="selectLang(this,'pt-PT','Português')">
+      <span class="flag">🇵🇹</span>
+      <div class="lang-info">
+        <span class="lang-name">Português</span>
+        <span class="lang-native">Português</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'en-GB','English')">
+      <span class="flag">🇬🇧</span>
+      <div class="lang-info">
+        <span class="lang-name">Inglês</span>
+        <span class="lang-native">English</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'es-ES','Español')">
+      <span class="flag">🇪🇸</span>
+      <div class="lang-info">
+        <span class="lang-name">Espanhol</span>
+        <span class="lang-native">Español</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'fr-FR','Français')">
+      <span class="flag">🇫🇷</span>
+      <div class="lang-info">
+        <span class="lang-name">Francês</span>
+        <span class="lang-native">Français</span>
+      </div>
+    </button>
+    <button class="lang-btn" onclick="selectLang(this,'de-DE','Deutsch')" style="grid-column:1/-1">
+      <span class="flag">🇩🇪</span>
+      <div class="lang-info">
+        <span class="lang-name">Alemão</span>
+        <span class="lang-native">Deutsch</span>
+      </div>
+    </button>
+  </div>
+  <div style="margin-bottom:2rem">
+    <button class="play-btn" id="playBtn" onclick="toggleAudio()">
+      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+      <span id="playLabel">Ouvir em Português</span>
+    </button>
+    <p class="status-bar" id="statusBar"></p>
+  </div>
+  <div class="divider"></div>
+  <div class="text-section">
+    <h3>Texto do audioguia</h3>
+    <div class="text-body" id="textBody"><p>Bem-vindo a uma das obras mais icónicas da pintura portuguesa do século XIX.</p><p>Antes de olharmos para esta tela, precisamos de conhecer quem a pintou: Henrique Pousão.</p><p>Nascido em Vila Viçosa em 1859, Pousão foi um prodígio que infelizmente viveu apenas 25 anos.</p><p>Formado na Academia de Belas Artes do Porto, partiu para França e posteriormente Itália como bolseiro para aperfeiçoar a sua arte.</p><p>Foi lá, sob a luz intensa do Mediterrâneo, que o seu estilo se transformou.</p><p>Pousão não se limitava a copiar a realidade; ele capturava a alma da luz e das sombras.</p><p>À sua frente está a obra Casas Brancas de Capri, pintada em 1882 na ilha de Capri.</p><p>A composição é dividida em três faixas horizontais.</p><p>Na base, vemos o solo de terra ocre e vegetação densa de catos à esquerda.</p><p>No centro, o grande protagonista: o casario branco.</p><p>Note como Pousão utiliza formas geométricas quase abstratas para representar as casas, blocos de luz pura que contrastam com as sombras profundas.</p><p>No topo, uma faixa azul intensa divide-se entre o mar e o céu límpido.</p><p>É esta modernidade, quase antecipando o cubismo, que faz de Pousão um pintor à frente do seu tempo.</p><p>Esta obra faz parte dos Tesouros Nacionais e foi enviada pelo próprio artista para o Porto como prova do seu progresso em Itália.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p class="footer-logo">Museu Nacional Soares dos Reis · Porto</p>
+</div>
+
+<script>
+const texts={'pt-PT': `Bem-vindo a uma das obras mais icónicas da pintura portuguesa do século XIX. Antes de olharmos para esta tela, precisamos de conhecer quem a pintou: Henrique Pousão. Nascido em Vila Viçosa em 1859, Pousão foi um prodígio que infelizmente viveu apenas 25 anos. Formado na Academia de Belas Artes do Porto, partiu para França e posteriormente Itália como bolseiro para aperfeiçoar a sua arte. Foi lá, sob a luz intensa do Mediterrâneo, que o seu estilo se transformou. Pousão não se limitava a copiar a realidade; ele capturava a alma da luz e das sombras. À sua frente está a obra Casas Brancas de Capri, pintada em 1882 na ilha de Capri. A composição é dividida em três faixas horizontais. Na base, vemos o solo de terra ocre e vegetação densa de catos à esquerda. No centro, o grande protagonista: o casario branco. Note como Pousão utiliza formas geométricas quase abstratas para representar as casas, blocos de luz pura que contrastam com as sombras profundas. No topo, uma faixa azul intensa divide-se entre o mar e o céu límpido. É esta modernidade, quase antecipando o cubismo, que faz de Pousão um pintor à frente do seu tempo. Esta obra faz parte dos Tesouros Nacionais e foi enviada pelo próprio artista para o Porto como prova do seu progresso em Itália.`,
+    'en-GB': `Welcome to one of the most iconic works in nineteenth-century Portuguese painting. Before we look at this canvas, we need to know who painted it: Henrique Pousão. Born in Vila Viçosa in 1859, Pousão was a prodigy who sadly lived for only 25 years. Having trained at the Academy of Fine Arts in Porto, he travelled to France and then Italy as a scholarship student to further his art. It was there, under the intense Mediterranean light, that his style was transformed. Pousão did not merely copy reality; he captured the very soul of light and shadow. Before you stands White Houses of Capri, painted in 1882 on the island of Capri. The composition is divided into three horizontal bands. At the base, we see the ochre earth and dense cactus vegetation on the left. At the centre, the true protagonist: the white cluster of houses. Notice how Pousão uses almost abstract geometric forms to represent the buildings — blocks of pure light that contrast with deep shadows. At the top, an intense band of blue divides the sea from the clear sky. It is this modernity, almost anticipating Cubism, that makes Pousão a painter ahead of his time. This work is part of the National Treasures and was sent by the artist himself to Porto as proof of his progress in Italy.`,
+    'es-ES': `Bienvenido a una de las obras más icónicas de la pintura portuguesa del siglo XIX. Antes de mirar este lienzo, necesitamos conocer a quien lo pintó: Henrique Pousão. Nacido en Vila Viçosa en 1859, Pousão fue un prodigio que, por desgracia, solo vivió 25 años. Formado en la Academia de Bellas Artes de Oporto, partió hacia Francia y posteriormente hacia Italia como becario para perfeccionar su arte. Fue allí, bajo la intensa luz del Mediterráneo, donde su estilo se transformó. Pousão no se limitaba a copiar la realidad; capturaba el alma de la luz y de las sombras. Ante usted está la obra Casas Blancas de Capri, pintada en 1882 en la isla de Capri. La composición está dividida en tres franjas horizontales. En la base, vemos el suelo de tierra ocre y densa vegetación de cactus a la izquierda. En el centro, el gran protagonista: el caserío blanco. Observe cómo Pousão utiliza formas geométricas casi abstractas para representar las casas, bloques de luz pura que contrastan con las sombras profundas. Es esta modernidad, casi anticipando el cubismo, la que hace de Pousão un pintor adelantado a su tiempo.`,
+    'fr-FR': `Bienvenue devant l'une des œuvres les plus emblématiques de la peinture portugaise du XIXe siècle. Avant de regarder cette toile, nous devons connaître celui qui l'a peinte : Henrique Pousão. Né à Vila Viçosa en 1859, Pousão était un prodige qui n'a malheureusement vécu que 25 ans. Formé à l'Académie des Beaux-Arts de Porto, il est parti en France puis en Italie comme boursier pour perfectionner son art. C'est là, sous la lumière intense de la Méditerranée, que son style s'est transformé. Pousão ne se contentait pas de copier la réalité ; il capturait l'âme de la lumière et des ombres. Devant vous se trouve l'œuvre Maisons Blanches de Capri, peinte en 1882 sur l'île de Capri. La composition est divisée en trois bandes horizontales. À la base, nous voyons le sol de terre ocre et la végétation dense de cactus à gauche. Au centre, le grand protagoniste : les maisons blanches. Remarquez comment Pousão utilise des formes géométriques presque abstraites pour représenter les maisons, des blocs de lumière pure qui contrastent avec les ombres profondes. C'est cette modernité, anticipant presque le cubisme, qui fait de Pousão un peintre en avance sur son temps.`,
+    'de-DE': `Willkommen bei einem der ikonischsten Werke der portugiesischen Malerei des 19. Jahrhunderts. Bevor wir diese Leinwand betrachten, müssen wir wissen, wer sie gemalt hat: Henrique Pousão. In Vila Viçosa im Jahr 1859 geboren, war Pousão ein Wunderkind, das leider nur 25 Jahre lebte. An der Akademie der Schönen Künste in Porto ausgebildet, reiste er als Stipendiat nach Frankreich und dann nach Italien, um seine Kunst weiterzuentwickeln. Dort, unter dem intensiven Licht des Mittelmeers, wandelte sich sein Stil. Pousão begnügte sich nicht damit, die Wirklichkeit zu kopieren; er fing die Seele von Licht und Schatten ein. Vor Ihnen steht das Werk Weiße Häuser von Capri, das 1882 auf der Insel Capri gemalt wurde. Die Komposition ist in drei horizontale Streifen unterteilt. Am Fuß sehen wir den ockernen Erdboden und dichte Kakteenvegetation links. In der Mitte der große Protagonist: die weiße Häusergruppe. Beachten Sie, wie Pousão fast abstrakte geometrische Formen verwendet, um die Häuser darzustellen — Blöcke aus reinem Licht, die mit tiefen Schatten kontrastieren. Es ist diese Modernität, die fast den Kubismus vorwegnimmt, die Pousão zu einem Maler macht, der seiner Zeit voraus war.`};
+const nativeNames={'pt-PT':'Português','en-GB':'English','es-ES':'Español','fr-FR':'Français','de-DE':'Deutsch'};
+let cur='pt-PT',speaking=false;
+function selectLang(btn,lang,native){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');cur=lang;
+  if(speaking)stopAudio();
+  document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[lang];
+  document.getElementById('statusBar').textContent='';
+  const lines=texts[lang].split('. ').filter(s=>s.trim().length>2);
+  document.getElementById('textBody').innerHTML=lines.map(l=>'<p>'+l.trim()+(l.trim().endsWith('.')?'':'.')+'</p>').join('');
+}
+function toggleAudio(){speaking?stopAudio():playAudio()}
+function playAudio(){
+  if(!('speechSynthesis' in window)){document.getElementById('statusBar').textContent='Síntese de voz não disponível.';return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texts[cur]);
+  u.lang=cur;u.rate=0.92;u.pitch=1.0;
+  u.onstart=()=>{speaking=true;document.getElementById('playBtn').classList.add('playing');document.getElementById('playIcon').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');document.getElementById('playLabel').textContent='Parar áudio';document.getElementById('statusBar').textContent='A reproduzir em '+nativeNames[cur]+'...'};
+  u.onend=()=>{speaking=false;resetBtn()};
+  u.onerror=()=>{speaking=false;resetBtn();document.getElementById('statusBar').textContent='Erro ao reproduzir. Tenta novamente.'};
+  window.speechSynthesis.speak(u);
+}
+function stopAudio(){window.speechSynthesis.cancel();speaking=false;resetBtn()}
+function resetBtn(){document.getElementById('playBtn').classList.remove('playing');document.getElementById('playIcon').setAttribute('d','M8 5v14l11-7z');document.getElementById('playLabel').textContent='Ouvir em '+nativeNames[cur];document.getElementById('statusBar').textContent=''}
+</script>
+</body>
+</html>
